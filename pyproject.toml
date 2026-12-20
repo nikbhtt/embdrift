@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embdrift"
+version = "0.1.0"
+description = "Detect drift between embedding snapshots: model swaps, partial re-embeds, neighbour churn and content shift (centroid, MMD)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Nikhil Bhatt" }]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+embdrift = "embdrift.cli:main"
+
+[tool.setuptools]
+packages = ["embdrift"]
