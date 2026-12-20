@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Demo scenarios give the expected verdicts
+        run: |
+          python examples/demo.py
+          embdrift compare examples/out/baseline.npz examples/out/nightly_refresh.npz --fail-on warn
+          set +e; embdrift compare examples/out/baseline.npz examples/out/model_upgrade.npz --md report.md; code=$?; set -e
+          test "$code" = "1"
+          grep -q "Status: DRIFT" report.md
